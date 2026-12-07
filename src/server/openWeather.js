@@ -32,7 +32,7 @@ export async function getOpenWeatherData({ apiKey, city, lat, lon, endpoint = 'w
     const context = queryParts.slice(1).join(', ')
     const normalizedQuery = normalize(city.replace(/,\s*(india|in)$/i, ''))
     place = LOCALITY_ALIASES[normalizedQuery] || (queryParts.length > 1 ? LOCALITY_ALIASES[normalize(`${queryName} ${context}`)] || LOCALITY_ALIASES[normalize(`${queryName}, ${context}`)] : null)
-    const geocodeQuery = /,\s*(in|india)$/i.test(city) ? city : `${city},IN`
+    const geocodeQuery = city
     let matches = []
     if (!place) {
       const geocodeParams = new URLSearchParams({ q: geocodeQuery, limit: '5', appid: apiKey })
